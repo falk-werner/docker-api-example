@@ -19,6 +19,7 @@ jobs:
       
       - name: Install DependenciesSet up Python
         run: |
+          sudo apt update
           sudo apt install -y --no-install-recommends \
             cmake \
             pkg-config \
