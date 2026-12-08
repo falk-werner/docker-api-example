@@ -1,12 +1,11 @@
-FROM ubuntu:latest
+FROM ubuntu:26.04
 
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt update && apt install -y --no-install-recommends \
     ca-certificates \
     git \
     openssh-client \
-    gpg \
-    gpg-agent \
+    gnupg2 \
     build-essential \
     pkg-config \
     cmake \
@@ -18,12 +17,3 @@ RUN apt update && apt install -y --no-install-recommends \
     nlohmann-json3-dev \
     libarchive-dev \
     libmicrohttpd-dev
-
-
-ARG USERNAME=user
-ARG USER_UID=1000
-ARG USER_GID=$USER_UID
-
-RUN deluser --remove-home ubuntu
-RUN groupadd --gid $USER_GID $USERNAME
-RUN useradd --uid $USER_UID --gid $USER_GID -m $USERNAME
